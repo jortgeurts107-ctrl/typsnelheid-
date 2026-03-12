@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="nl" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TypeSnelheid — Typ Trainer NL</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+
+  <div class="app">
+
+    <!-- HEADER -->
+    <header class="header">
+      <div class="logo">
+        <div class="logo-icon">⌨</div>
+        <span class="logo-name">TypeSnelheid</span>
+        <span class="logo-badge">NL</span>
+      </div>
+      <button class="theme-btn" id="themeToggle" title="Wissel thema">
+        <span class="sun">☀</span><span class="moon">☾</span>
+      </button>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+      <h1 class="hero-title">Typ <em>sneller,</em> typ <em>beter.</em></h1>
+      <p class="hero-sub">Kies een tekstbron en begin direct. WPM, nauwkeurigheid en fouten worden live bijgehouden.</p>
+    </section>
+
+    <!-- SOURCE TABS -->
+    <div class="source-tabs" id="sourceTabs">
+      <button class="tab active" data-source="random">🎲 Willekeurig</button>
+      <button class="tab" data-source="news">📰 NOS Nieuws</button>
+      <button class="tab" data-source="story">📖 Verhaal</button>
+      <button class="tab" data-source="hard">⚡ Moeilijk</button>
+      <button class="tab" data-source="ai">🤖 AI Tekst</button>
+    </div>
+
+    <!-- STATS -->
+    <div class="stats-row">
+      <div class="stat-card wpm-card">
+        <span class="stat-val" id="wpm">0</span>
+        <span class="stat-lbl">WPM</span>
+      </div>
+      <div class="stat-card acc-card">
+        <span class="stat-val" id="accuracy">—</span>
+        <span class="stat-lbl">Nauwkeurig</span>
+      </div>
+      <div class="stat-card err-card">
+        <span class="stat-val" id="errors">0</span>
+        <span class="stat-lbl">Fouten</span>
+      </div>
+      <div class="stat-card time-card">
+        <span class="stat-val" id="timer">0:00</span>
+        <span class="stat-lbl">Tijd</span>
+      </div>
+    </div>
+
+    <!-- TYPING CARD -->
+    <div class="typing-card" id="typingCard">
+
+      <!-- News badge -->
+      <div class="news-badge" id="newsBadge" style="display:none">
+        <span class="news-dot"></span>
+        <strong>NOS</strong>
+        <span id="newsTitle" class="news-title-text"></span>
+      </div>
+
+      <!-- Text -->
+      <div class="text-display" id="textDisplay"></div>
+
+      <!-- Progress bar -->
+      <div class="progress-wrap">
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <span class="progress-pct" id="progressPct">0%</span>
+      </div>
+
+      <div class="card-sep"></div>
+
+      <!-- Input -->
+      <textarea
+        id="typeInput"
+        class="type-input"
+        placeholder="Klik hier en begin met typen…"
+        spellcheck="false"
+        autocomplete="off"
+        autocorrect="off"
+        autocapitalize="off"
+      ></textarea>
+      <p class="input-hint"><kbd>Esc</kbd> om te resetten &nbsp;·&nbsp; <kbd>Tab</kbd> voor nieuwe oefening</p>
+    </div>
+
+    <!-- CONTROLS -->
+    <div class="controls">
+      <div class="controls-left">
+        <button class="btn btn-primary" id="btnNew">↺ Nieuwe oefening</button>
+        <button class="btn btn-outline" id="btnNewsArticle" style="display:none">📰 Volgend artikel</button>
+        <button class="btn btn-outline" id="btnSpeak">🔊 Lees voor</button>
+      </div>
+      <button class="btn btn-ghost" id="btnReset">✕ Reset</button>
+    </div>
+
+    <footer class="footer">TypeSnelheid · Statische site · Werkt op Cloudflare Pages</footer>
+  </div>
+
+  <!-- FINISH OVERLAY -->
+  <div class="overlay" id="overlay" style="display:none">
+    <div class="result-card">
+      <div class="result-emoji" id="resultEmoji">🏅</div>
+      <h2 class="result-title">Oefening voltooid!</h2>
+      <p class="result-grade" id="resultGrade"></p>
+      <div class="result-stats">
+        <div class="rs"><span class="rs-n" id="ovWpm">0</span><span class="rs-l">WPM</span></div>
+        <div class="rs"><span class="rs-n" id="ovAcc">—</span><span class="rs-l">Nauwkeurig</span></div>
+        <div class="rs"><span class="rs-n" id="ovErr">0</span><span class="rs-l">Fouten</span></div>
+        <div class="rs"><span class="rs-n" id="ovTime">0s</span><span class="rs-l">Tijd</span></div>
+      </div>
+      <div class="result-btns">
+        <button class="btn btn-primary btn-lg" id="btnNext">Volgende oefening →</button>
+        <button class="btn btn-ghost" id="btnRetry">Opnieuw</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- LOADING -->
+  <div class="loading-screen" id="loadingScreen" style="display:none">
+    <div class="spinner"></div>
+    <p>Laden…</p>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
